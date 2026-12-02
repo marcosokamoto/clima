@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="description" content="Consulte as condições meteorológicas atuais e a previsão do tempo para os próximos dias.">
+    <title>Clima | Previsão do tempo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <header class="header">
+            <a href="#" class="brand" aria-label="Clima - página inicial">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M7 18.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.5a4.5 4.5 0 0 0 1 9Z"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 2v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>clima<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="header-actions">
+                <button class="icon-button" id="unit-toggle"
+                        type="button" aria-label="Alterar unidade de temperatura"
+                        title="Alternar Celsius e Fahrenheit">
+                    <span id="unit-label">°C</span>
+                </button>
+
+                <button class="icon-button" id="theme-toggle"
+                        type="button" aria-label="Ativar modo claro"
+                        title="Alterar tema">
+                    <svg id="theme-icon" viewBox="0 0 24 24"
+                         fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"
+                                stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42
+                                 m11.3 11.3 1.42 1.42M2 12h2m16 0h2
+                                 M4.93 19.07l1.42-1.42
+                                 m11.3-11.3 1.42-1.42"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="search-section" aria-label="Pesquisar cidade">
+                <div class="section-heading">
+                    <span class="eyebrow">PREVISÃO METEOROLÓGICA</span>
+                    <h1>O tempo, <span>em qualquer lugar.</span></h1>
+                    <p>Descubra as condições meteorológicas da sua região ou de qualquer cidade.</p>
+                </div>
+
+                <form class="search-form" id="search-form">
+                    <div class="search-input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"
+                                    stroke="currentColor" stroke-width="1.7"/>
+                            <path d="m16 16 4 4"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round"/>
+                        </svg>
+
+                        <label class="visually-hidden" for="city-input">
+                            Nome da cidade
+                        </label>
+
+                        <input
+                            type="search"
+                            id="city-input"
+                            placeholder="Pesquise uma cidade..."
+                            autocomplete="off"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="search-button" id="search-button">
+                        Pesquisar
+                    </button>
+                </form>
+
+                <button type="button" class="location-button" id="location-button">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         aria-hidden="true">
+                        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
+                              stroke="currentColor" stroke-width="1.7"
+                              stroke-linejoin="round"/>
+                        <circle cx="12" cy="10" r="2.5"
+                                stroke="currentColor" stroke-width="1.7"/>
+                    </svg>
+                    Usar minha localização
+                </button>
+
+                <div class="search-feedback" id="search-feedback"
+                     role="status" aria-live="polite"></div>
+
+                <div class="search-results" id="search-results"
+                     aria-label="Resultados da pesquisa"></div>
+            </section>
+
+            <section class="weather-section" id="weather-section"
+                     aria-label="Informações meteorológicas" hidden>
+
+                <div class="current-weather card">
+                    <div class="current-top">
+                        <div>
+                            <span class="eyebrow">CONDIÇÕES ATUAIS</span>
+                            <h2 id="city-name">--</h2>
+                            <p id="city-date" class="muted-text">--</p>
+                        </div>
+
+                        <span class="current-condition-icon"
+                              id="current-icon" aria-hidden="true">☀️</span>
+                    </div>
+
+                    <div class="current-temperature">
+                        <span id="current-temperature">--°</span>
+                        <div class="temperature-description">
+                            <strong id="current-description">--</strong>
+                            <span id="feels-like">Sensação térmica: --</span>
+                        </div>
+                    </div>
+
+                    <div class="temperature-range">
+                        <span id="current-max">Máxima: --</span>
+                        <span id="current-min">Mínima: --</span>
+                    </div>
+
+                    <div class="sun-times">
+                        <div>
+                            <span class="sun-icon" aria-hidden="true">☀</span>
+                            <div>
+                                <span class="muted-text">Nascer do sol</span>
+                                <strong id="sunrise">--:--</strong>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="sun-icon sunset" aria-hidden="true">◒</span>
+                            <div>
+                                <span class="muted-text">Pôr do sol</span>
+                                <strong id="sunset">--:--</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="details-section" aria-labelledby="details-title">
+                    <div class="section-title">
+                        <div>
+                            <span class="eyebrow">DETALHES</span>
+                            <h2 id="details-title">Condições meteorológicas</h2>
+                        </div>
+                    </div>
+
+                    <div class="details-grid">
+                        <article class="detail-card card">
+                            <span class="detail-icon" aria-hidden="true">💧</span>
+                            <span class="detail-label">Umidade do ar</span>
+                            <strong id="humidity">--%</strong>
+                            <span class="detail-description">Umidade relativa</span>
+                        </article>
+
+                        <article class="detail-card card">
+                            <span class="detail-icon" aria-hidden="true">🌬️</span>
+                            <span class="detail-label">Vento</span>
+                            <strong id="wind-speed">--</strong>
+                            <span class="detail-description" id="wind-direction">Direção: --</span>
+                        </article>
+
+                        <article class="detail-card card">
+                            <span class="detail-icon" aria-hidden="true">🌧️</span>
+                            <span class="detail-label">Probabilidade de chuva</span>
+                            <strong id="rain-probability">--%</strong>
+                            <span class="detail-description">Precipitação prevista</span>
+                        </article>
+
+                        <article class="detail-card card">
+                            <span class="detail-icon" aria-hidden="true">☀️</span>
+                            <span class="detail-label">Índice UV</span>
+                            <strong id="uv-index">--</strong>
+                            <span class="detail-description" id="uv-description">Intensidade ultravioleta</span>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="forecast-section" aria-labelledby="hourly-title">
+                    <div class="section-title">
+                        <div>
+                            <span class="eyebrow">ACOMPANHAMENTO</span>
+                            <h2 id="hourly-title">Próximas horas</h2>
+                        </div>
+                    </div>
+
+                    <div class="hourly-grid card" id="hourly-forecast"></div>
+                </section>
+
+                <section class="forecast-section" aria-labelledby="daily-title">
+                    <div class="section-title">
+                        <div>
+                            <span class="eyebrow">PLANEJE SUA SEMANA</span>
+                            <h2 id="daily-title">Previsão para 7 dias</h2>
+                        </div>
+                    </div>
+
+                    <div class="daily-list card" id="daily-forecast"></div>
+                </section>
+            </section>
+
+            <section class="welcome-section" id="welcome-section">
+                <div class="welcome-icon" aria-hidden="true">🌤️</div>
+                <h2>O clima começa por aqui.</h2>
+                <p>Pesquise uma cidade ou utilize sua localização para descobrir a previsão do tempo.</p>
+            </section>
+
+            <div class="loading-section" id="loading-section"
+                 role="status" aria-live="polite" hidden>
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <p>Consultando informações meteorológicas...</p>
+            </div>
+
+            <div class="error-section" id="error-section"
+                 role="alert" hidden>
+                <span aria-hidden="true">⚠️</span>
+                <p id="error-message">Não foi possível consultar os dados.</p>
+                <button type="button" id="retry-button">Tentar novamente</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Clima<span class="brand-dot">.</span> Informações meteorológicas em tempo real.</p>
+            <p>Dados fornecidos por <a href="https://open-meteo.com/"
+                target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+        </footer>
+
+    </div>
+</body>
+</html>
