@@ -1,27 +1,32 @@
 
 /* ========================================
    CLIMA — ESTILIZAÇÃO PRINCIPAL
+   Identidade visual DEVLAB
 ======================================== */
 
 :root {
     color-scheme: dark;
 
-    --background: #0b0d12;
-    --surface: #131722;
-    --surface-hover: #1a2030;
-    --border: #303747;
+    --background: #0b1014;
+    --surface: #111a20;
+    --surface-hover: #1d2b34;
+    --border: #2a3942;
 
-    --primary: #c4a7ff;
-    --primary-strong: #a783f0;
+    --primary: #65d6c4;
+    --primary-strong: #8ae4d6;
     --secondary: #38bdf8;
 
-    --text: #f8fafc;
-    --text-muted: #94a3b8;
+    --text: #f1f5f7;
+    --text-muted: #9aaab3;
 
     --success: #4ade80;
     --danger: #f87171;
 
-    --shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+    --button-bg: #32b8a5;
+    --button-hover: #65d6c4;
+    --button-text: #071411;
+
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
 
     --radius: 18px;
     --transition: 180ms ease;
@@ -30,20 +35,24 @@
 [data-theme="light"] {
     color-scheme: light;
 
-    --background: #f5f6fa;
+    --background: #f5f7f8;
     --surface: #ffffff;
-    --surface-hover: #f0edf8;
-    --border: #e2e5ed;
+    --surface-hover: #e7efef;
+    --border: #d5dfe2;
 
-    --primary: #7041c7;
-    --primary-strong: #6033b3;
+    --primary: #087f70;
+    --primary-strong: #066b5e;
     --secondary: #0284c7;
 
-    --text: #172033;
-    --text-muted: #64748b;
+    --text: #182329;
+    --text-muted: #52646d;
 
     --success: #15803d;
     --danger: #dc2626;
+
+    --button-bg: #087f70;
+    --button-hover: #066b5e;
+    --button-text: #ffffff;
 
     --shadow: 0 12px 35px rgba(30, 41, 59, 0.06);
 }
@@ -268,16 +277,16 @@ a:hover {
     padding: 0 22px;
     border: none;
     border-radius: 13px;
-    background: var(--primary);
-    color: #171126;
+    background: var(--button-bg);
+    color: var(--button-text);
     font-size: 14px;
     font-weight: 750;
     transition: background var(--transition), transform var(--transition);
 }
 
 .search-button:hover {
-    background: var(--primary-strong);
-    color: #ffffff;
+    background: var(--button-hover);
+    color: var(--button-text);
 }
 
 .search-button:active {
@@ -387,7 +396,11 @@ a:hover {
 .current-weather {
     padding: 30px;
     background:
-        radial-gradient(ellipse at 90% 10%, rgba(139, 92, 246, 0.13), transparent 45%),
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(101, 214, 196, 0.12),
+            transparent 45%
+        ),
         var(--surface);
 }
 
@@ -736,14 +749,15 @@ a:hover {
     padding: 9px 17px;
     border: none;
     border-radius: 9px;
-    background: var(--primary);
-    color: #171126;
+    background: var(--button-bg);
+    color: var(--button-text);
     font-weight: 700;
+    transition: background var(--transition);
 }
 
 .error-section button:hover {
-    background: var(--primary-strong);
-    color: white;
+    background: var(--button-hover);
+    color: var(--button-text);
 }
 
 /* ========================================

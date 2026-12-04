@@ -73,6 +73,28 @@ const state = {
 };
 
 /* ========================================
+   CORES DOS TEMAS
+======================================== */
+
+const themeColors = {
+    dark: "#0b1014",
+    light: "#f5f7f8"
+};
+
+function updateThemeColor() {
+    const metaThemeColor = document.querySelector(
+        'meta[name="theme-color"]'
+    );
+
+    if (!metaThemeColor) return;
+
+    metaThemeColor.setAttribute(
+        "content",
+        themeColors[state.theme]
+    );
+}
+
+/* ========================================
    DESCRIÇÕES METEOROLÓGICAS
 ======================================== */
 
@@ -438,7 +460,9 @@ async function fetchWeather(latitude, longitude) {
         forecast_hours: "24",
         timezone: "auto",
         wind_speed_unit: "kmh",
-        temperature_unit: state.unit === "celsius" ? "celsius" : "fahrenheit"
+        temperature_unit: state.unit === "celsius"
+            ? "celsius"
+            : "fahrenheit"
     });
 
     const response = await fetch(`${API.forecast}?${params}`);
@@ -803,20 +827,7 @@ async function toggleTemperatureUnit() {
    ALTERAÇÃO DE TEMA
 ======================================== */
 
-function toggleTheme() {
-    state.theme = state.theme === "dark"
-        ? "light"
-        : "dark";
-
-    document.documentElement.dataset.theme = state.theme;
-
-    elements.themeToggle.setAttribute(
-        "aria-label",
-        state.theme === "dark"
-            ? "Ativar modo claro"
-            : "Ativar modo escuro"
-    );
-
+function updateThemeIcon() {
     elements.themeIcon.innerHTML = state.theme === "dark"
         ? `
             <circle cx="12" cy="12" r="4"
@@ -835,12 +846,28 @@ function toggleTheme() {
                   stroke-linecap="round"
                   stroke-linejoin="round"/>
         `;
+}
 
-    document.querySelector('meta[name="theme-color"]')
-        .setAttribute(
-            "content",
-            state.theme === "dark" ? "#0b0d12" : "#f5f6fa"
-        );
+function applyTheme() {
+    document.documentElement.dataset.theme = state.theme;
+
+    elements.themeToggle.setAttribute(
+        "aria-label",
+        state.theme === "dark"
+            ? "Ativar modo claro"
+            : "Ativar modo escuro"
+    );
+
+    updateThemeIcon();
+    updateThemeColor();
+}
+
+function toggleTheme() {
+    state.theme = state.theme === "dark"
+        ? "light"
+        : "dark";
+
+    applyTheme();
 }
 
 /* ========================================
@@ -887,14 +914,11 @@ elements.retryButton.addEventListener(
 ======================================== */
 
 function initializeApp() {
-    document.documentElement.dataset.theme = state.theme;
+    state.theme = "dark";
 
     elements.unitLabel.textContent = "°C";
 
-    elements.themeToggle.setAttribute(
-        "aria-label",
-        "Ativar modo claro"
-    );
+    applyTheme();
 }
 
 initializeApp();
